@@ -1,0 +1,39 @@
+RateLimiterService
+----------------------------
+- RateLimitStrategy strategy
+----------------------------
++ allowRequest(key)
++ setStrategy(strategy)
+
+
+RateLimitStrategy (interface)
+----------------------------
++ allow(key)
+
+
+FixedWindowStrategy
+----------------------------
+- Map<String, Counter>
+- RateLimitConfig config
+----------------------------
++ allow(key)
+
+
+SlidingWindowStrategy
+----------------------------
+- Map<String, Deque<Long>>
+- RateLimitConfig config
+----------------------------
++ allow(key)
+
+
+Counter
+----------------------------
+- int count
+- long windowStart
+
+
+RateLimitConfig
+----------------------------
+- int limit
+- long windowSizeMillis
